@@ -42,4 +42,81 @@ You will use this command a lot for this class, so you may want to [create an al
 
 ## Creating Tables
 
+Now, we can start creating our tables. Start by creating a `demo_users` table. Each user should have a unique id, which will be the primary key of the table. In this case, we will just automatically increment the id value every time we insert into the table. Copy/paste the following at the prompt:
 
+```sql
+CREATE TABLE demo_users (
+id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(15) NOT NULL );
+```
+
+You will see output similar to the snippet below. Notice that the `mysql>` text is the actual prompt, and the `->` symbol indicates a multi-line command and appears automatically after you press <kbd>Enter</kbd>. You will also get a status message after each command. In this case, we see that the query was okay. If there was an issue, you’ll see an error instead.
+
+```sql
+mysql> CREATE TABLE demo_users (
+    -> id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    -> name VARCHAR(15) NOT NULL );
+Query OK, 0 rows affected (0.12 sec)
+```
+
+Verify that the `demo_users` table was created correctly with the `SHOW TABLES` and `DESCRIBE` statements. Below gives both the statements and the expected output, so make sure not to copy/paste the `mysql>` text our output:
+
+```sql
+mysql> SHOW TABLES;
++-------------------+
+| Tables_in_user104 |
++-------------------+
+| demo_users        |
++-------------------+
+1 row in set (0.00 sec)
+
+mysql> DESCRIBE demo_users;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| name  | varchar(15) | NO   |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+```
+
+If all looks good, then we can start inserting values into our table. We can insert multiple values at once using the following syntax:
+
+```sql
+INSERT INTO demo_users (name) VALUES
+('Cathy'), ('Alice'), ('Emily'), ('Billy'), ('David');
+```
+
+To see all of the rows you entered into your table, use the `SELECT * FROM demo_users` statement:
+
+```sql
+mysql> SELECT * FROM demo_users;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Cathy |
+|  2 | Alice |
+|  3 | Emily |
+|  4 | Billy |
+|  5 | David |
++----+-------+
+5 rows in set (0.00 sec)
+```
+
+To sort the rows, use the `ORDER BY` clause:
+
+```
+mysql> SELECT * FROM demo_users ORDER BY name ASC;
++----+-------+
+| id | name  |
++----+-------+
+|  2 | Alice |
+|  4 | Billy |
+|  1 | Cathy |
+|  5 | David |
+|  3 | Emily |
++----+-------+
+5 rows in set (0.00 sec)
+```
+
+Use the `DESC` keyword if you want to sort in descending order instead.
