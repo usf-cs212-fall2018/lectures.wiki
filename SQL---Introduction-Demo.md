@@ -251,4 +251,115 @@ mysql> SELECT * FROM demo_phones WHERE id=4;
 
 ## Joining Data
 
+It would be nice if we could see the names associated with each phone number. A simple way to combine tables is:
+
+```sql
+mysql> SELECT * FROM demo_users, demo_phones;
++----+-------+----+------+----------+-------------+--------+
+| id | name  | id | area | number   | description | userid |
++----+-------+----+------+----------+-------------+--------+
+|  1 | Cathy |  1 | 555  | 111-1111 | Work        |      1 |
+|  2 | Alice |  1 | 555  | 111-1111 | Work        |      1 |
+|  3 | Emily |  1 | 555  | 111-1111 | Work        |      1 |
+|  4 | Billy |  1 | 555  | 111-1111 | Work        |      1 |
+|  5 | David |  1 | 555  | 111-1111 | Work        |      1 |
+|  1 | Cathy |  2 | 555  | 222-2222 | Cell        |      1 |
+|  2 | Alice |  2 | 555  | 222-2222 | Cell        |      1 |
+...
+```
+
+However, this is not what we want. It performs something similar to a cross product. We could filter out the undesired rows follows:
+
+```sql
+SELECT * FROM demo_users, demo_phones
+WHERE demo_users.id = demo_phones.userid;
+```
+
+We use the `WHERE` constraint to only show those rows where the `id` columns match. The resulting output should be:
+
+```sql
++----+-------+----+------+----------+-------------+--------+
+| id | name  | id | area | number   | description | userid |
++----+-------+----+------+----------+-------------+--------+
+|  1 | Cathy |  1 | 555  | 111-1111 | Work        |      1 |
+|  1 | Cathy |  2 | 555  | 222-2222 | Cell        |      1 |
+|  2 | Alice |  3 | 555  | 333-3333 | Home        |      2 |
+|  4 | Billy |  4 | 555  | 444-4444 | Home        |      4 |
+|  5 | David |  5 | 555  | 555-5555 | Cell        |      5 |
++----+-------+----+------+----------+-------------+--------+
+```
+
+We can even filter by multiple criteria:
+
+```sql
+SELECT * FROM demo_users, demo_phones 
+WHERE demo_users.id = demo_phones.userid 
+AND description = 'Cell';
+```
+
+You should see the following output:
+
+```sql
++----+-------+----+------+----------+-------------+--------+
+| id | name  | id | area | number   | description | userid |
++----+-------+----+------+----------+-------------+--------+
+|  1 | Cathy |  2 | 555  | 222-2222 | Cell        |      1 |
+|  5 | David |  5 | 555  | 555-5555 | Cell        |      5 |
++----+-------+----+------+----------+-------------+--------+
+```
+
+Rather than creating a bunch of rows and then filtering out invalid rows, we can use an `INNER JOIN` operation instead on the `userid` and `id` columns. The statement and the expected output are:
+
+```sql
+SELECT * FROM demo_users
+INNER JOIN demo_phones
+ON demo_phones.userid = demo_users.id;
+
++----+-------+----+------+----------+-------------+--------+
+| id | name  | id | area | number   | description | userid |
++----+-------+----+------+----------+-------------+--------+
+|  1 | Cathy |  1 | 555  | 111-1111 | Work        |      1 |
+|  1 | Cathy |  2 | 555  | 222-2222 | Cell        |      1 |
+|  2 | Alice |  3 | 555  | 333-3333 | Home        |      2 |
+|  4 | Billy |  4 | 555  | 444-4444 | Home        |      4 |
+|  5 | David |  5 | 555  | 555-5555 | Cell        |      5 |
++----+-------+----+------+----------+-------------+--------+
+```
+
+The order of columns for the `ON` clause does not change the rows, but does change the order of the columns:
+
+```sql
+SELECT * FROM demo_phones
+INNER JOIN demo_users
+ON demo_users.id = demo_phones.userid;
+
++----+------+----------+-------------+--------+----+-------+
+| id | area | number   | description | userid | id | name  |
++----+------+----------+-------------+--------+----+-------+
+|  1 | 555  | 111-1111 | Work        |      1 |  1 | Cathy |
+|  2 | 555  | 222-2222 | Cell        |      1 |  1 | Cathy |
+|  3 | 555  | 333-3333 | Home        |      2 |  2 | Alice |
+|  4 | 555  | 444-4444 | Home        |      4 |  4 | Billy |
+|  5 | 555  | 555-5555 | Cell        |      5 |  5 | David |
++----+------+----------+-------------+--------+----+-------+
+```
+
+We can specify which columns we want displayed:
+
+```sql
+SELECT name, area, number, description FROM demo_users
+INNER JOIN demo_phones
+ON demo_users.id = demo_phones.userid;
+
++-------+------+----------+-------------+
+| name  | area | number   | description |
++-------+------+----------+-------------+
+| Cathy | 555  | 111-1111 | Work        |
+| Cathy | 555  | 222-2222 | Cell        |
+| Alice | 555  | 333-3333 | Home        |
+| Billy | 555  | 444-4444 | Home        |
+| David | 555  | 555-5555 | Cell        |
++-------+------+----------+-------------+
+```
+
 Pending
