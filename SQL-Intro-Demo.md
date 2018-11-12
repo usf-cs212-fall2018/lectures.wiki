@@ -626,4 +626,4 @@ This is especially useful for calculating averages, maximums, etc.
 
 ## Enforcing Relationships
 
-[[SQL Intro Demo:: Enforcing Relationships]]
+[[SQL Intro Demo: Enforcing Relationships]]
