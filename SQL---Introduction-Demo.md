@@ -59,18 +59,26 @@ mysql> CREATE TABLE demo_users (
 Query OK, 0 rows affected (0.12 sec)
 ```
 
-Verify that the `demo_users` table was created correctly with the `SHOW TABLES` and `DESCRIBE` statements. Below gives both the statements and the expected output, so make sure not to copy/paste the `mysql>` text our output:
+Verify that the `demo_users` table was created correctly with the `SHOW TABLES` and `DESCRIBE` statements. Below gives both the statements and the expected output, so make sure not to copy/paste the output into the `mysql` prompt:
 
 ```sql
-mysql> SHOW TABLES;
+SHOW TABLES;
+```
+
+```sql
 +-------------------+
 | Tables_in_user104 |
 +-------------------+
 | demo_users        |
 +-------------------+
 1 row in set (0.00 sec)
+```
 
-mysql> DESCRIBE demo_users;
+```sql
+DESCRIBE demo_users;
+```
+
+```sql
 +-------+-------------+------+-----+---------+----------------+
 | Field | Type        | Null | Key | Default | Extra          |
 +-------+-------------+------+-----+---------+----------------+
@@ -90,7 +98,10 @@ INSERT INTO demo_users (name) VALUES
 To see all of the rows you entered into your table, use the `SELECT * FROM demo_users` statement:
 
 ```sql
-mysql> SELECT * FROM demo_users;
+SELECT * FROM demo_users;
+```
+
+```sql
 +----+-------+
 | id | name  |
 +----+-------+
@@ -106,7 +117,10 @@ mysql> SELECT * FROM demo_users;
 To sort the rows, use the `ORDER BY` clause:
 
 ```sql
-mysql> SELECT * FROM demo_users ORDER BY name ASC;
+SELECT * FROM demo_users ORDER BY name ASC;
+```
+
+```sql
 +----+-------+
 | id | name  |
 +----+-------+
@@ -135,7 +149,10 @@ userid INTEGER NOT NULL);
 Make sure everything looks right. You can combine two statements together as long as you have the `;` semi-colons in the right places:
 
 ```sql
-mysql> SHOW TABLES; DESCRIBE demo_phones;
+SHOW TABLES; DESCRIBE demo_phones;
+```
+
+```sql
 +-------------------+
 | Tables_in_user104 |
 +-------------------+
@@ -183,7 +200,10 @@ VALUES ('333-3333', 'Home', 2);
 You can verify the default value did get set correctly by looking at only the last row:
 
 ```sql
-mysql> SELECT * FROM demo_phones WHERE id=3;
+SELECT * FROM demo_phones WHERE id=3;
+```
+
+```sql
 +----+------+----------+-------------+--------+
 | id | area | number   | description | userid |
 +----+------+----------+-------------+--------+
@@ -210,7 +230,10 @@ VALUES (5, '555', '555-5555', 'Cell', 5);
 Lets make sure everything looks right so far:
 
 ```sql
-mysql> SELECT * FROM demo_phones;
+SELECT * FROM demo_phones;
+```
+
+```sql
 +----+------+----------+-------------+--------+
 | id | area | number   | description | userid |
 +----+------+----------+-------------+--------+
@@ -241,7 +264,10 @@ Rows matched: 1  Changed: 1  Warnings: 0
 Now to double-check our work:
 
 ```sql
-mysql> SELECT * FROM demo_phones WHERE id=4;
+SELECT * FROM demo_phones WHERE id=4;
+```
+
+```sql
 +----+------+----------+-------------+--------+
 | id | area | number   | description | userid |
 +----+------+----------+-------------+--------+
@@ -255,7 +281,10 @@ mysql> SELECT * FROM demo_phones WHERE id=4;
 It would be nice if we could see the names associated with each phone number. A simple way to combine tables is:
 
 ```sql
-mysql> SELECT * FROM demo_users, demo_phones;
+SELECT * FROM demo_users, demo_phones;
+```
+
+```sql
 +----+-------+----+------+----------+-------------+--------+
 | id | name  | id | area | number   | description | userid |
 +----+-------+----+------+----------+-------------+--------+
@@ -315,6 +344,9 @@ Rather than creating a bunch of rows and then filtering out invalid rows, we can
 SELECT * FROM demo_users
 INNER JOIN demo_phones
 ON demo_phones.userid = demo_users.id;
+```
+
+```sql
 +----+-------+----+------+----------+-------------+--------+
 | id | name  | id | area | number   | description | userid |
 +----+-------+----+------+----------+-------------+--------+
@@ -332,6 +364,9 @@ The order of columns for the `ON` clause does not change the rows, but does chan
 SELECT * FROM demo_phones
 INNER JOIN demo_users
 ON demo_users.id = demo_phones.userid;
+```
+
+```sql
 +----+------+----------+-------------+--------+----+-------+
 | id | area | number   | description | userid | id | name  |
 +----+------+----------+-------------+--------+----+-------+
@@ -349,6 +384,9 @@ We can specify which columns we want displayed:
 SELECT name, area, number, description FROM demo_users
 INNER JOIN demo_phones
 ON demo_users.id = demo_phones.userid;
+```
+
+```sql
 +-------+------+----------+-------------+
 | name  | area | number   | description |
 +-------+------+----------+-------------+
@@ -365,6 +403,9 @@ We can skip the `ON` clause with a `NATURAL JOIN` instead of an `INNER JOIN`:
 ```sql
 SELECT * FROM demo_phones
 NATURAL JOIN demo_users;
+```
+
+```sql
 +----+------+----------+-------------+--------+-------+
 | id | area | number   | description | userid | name  |
 +----+------+----------+-------------+--------+-------+
@@ -386,6 +427,9 @@ Now we can see the new column name:
 
 ```sql
 DESCRIBE demo_users;
+```
+
+```sql
 +--------+-------------+------+-----+---------+-------+
 | Field  | Type        | Null | Key | Default | Extra |
 +--------+-------------+------+-----+---------+-------+
@@ -397,7 +441,11 @@ DESCRIBE demo_users;
 And our natural join works as expected:
 
 ```sql
-SELECT * FROM demo_phones NATURAL JOIN demo_users;
+SELECT * FROM demo_phones 
+NATURAL JOIN demo_users;
+```
+
+```sql
 +--------+----+------+----------+-------------+-------+
 | userid | id | area | number   | description | name  |
 +--------+----+------+----------+-------------+-------+
@@ -415,6 +463,9 @@ There are also `OUTER JOIN`s. Inner joins only include rows where both tables ma
 SELECT * FROM demo_users
 LEFT OUTER JOIN demo_phones
 ON demo_users.userid = demo_phones.userid;
+```
+
+```sql
 +--------+-------+------+------+----------+-------------+--------+
 | userid | name  | id   | area | number   | description | userid |
 +--------+-------+------+------+----------+-------------+--------+
@@ -432,6 +483,9 @@ And, of course, we can make those joins `NATURAL` to save some typing:
 ```sql
 SELECT * FROM demo_users
 NATURAL LEFT OUTER JOIN demo_phones;
+```
+
+```sql
 +--------+-------+------+------+----------+-------------+
 | userid | name  | id   | area | number   | description |
 +--------+-------+------+------+----------+-------------+
@@ -457,6 +511,9 @@ Now for the `RIGHT OUTER JOIN`:
 ```sql
 SELECT * FROM demo_users
 NATURAL RIGHT OUTER JOIN demo_phones;
+```
+
+```sql
 +--------+----+------+----------+-------------+-------+
 | userid | id | area | number   | description | name  |
 +--------+----+------+----------+-------------+-------+
