@@ -1,3 +1,6 @@
+<br/>
+<sup><em>This is part of the larger [[SQL Intro Demo]] example.</em></sup>
+
 ## Getting Started
 
 First, log into one of the CS lab computers. See the [Using CS Lab Computers](https://usf-cs212-fall2018.github.io/guides/using-cs-lab-computers.html) guide for details.
@@ -17,3 +20,6 @@ Here is what each part means:
   - The `-p` at the end will cause `mysql` to prompt you for a password once you hit <kdb>Enter</kbd>. You can find your password on the [Database Accounts](https://usfca.instructure.com/courses/1579367/pages/database-accounts) page. Remember, you will not see the characters you type for your password for privacy reasons.
 
 You will use this command a lot for this class, so you may want to [create an alias](https://usf-cs212-fall2018.github.io/guides/homework-testing.html#bonus-aliases) as a shortcut.
+
+<br/>
+<sup><em> ⬅️ Back to the [[SQL Intro Demo]] example.</em></sup>
