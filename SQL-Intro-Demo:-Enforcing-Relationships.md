@@ -1,6 +1,5 @@
-*This is part of the larger [[SQL Intro Demo]] example.*
-
-----
+<br/>
+<sup><em>This is part of the larger [[SQL Intro Demo]] example.</em></sup>
 
 ## Enforcing Relationships
 
