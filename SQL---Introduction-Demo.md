@@ -576,3 +576,54 @@ The results are as follows. Note the column names, which will be how we access r
 |      3 | Emily | NULL                            |
 +--------+-------+---------------------------------+
 ```
+
+For a better column name, use the `AS` clause:
+
+```sql
+SELECT userid, name,
+CONCAT('(', area, ') ', number) AS phone 
+FROM demo_users
+NATURAL LEFT OUTER JOIN demo_phones 
+ORDER BY name;
+```
+
+```sql
++--------+-------+----------------+
+| userid | name  | phone          |
++--------+-------+----------------+
+|      2 | Alice | (555) 333-3333 |
+|      4 | Billy | (555) 444-4444 |
+|      1 | Cathy | (555) 111-1111 |
+|      1 | Cathy | (555) 222-2222 |
+|      5 | David | (555) 555-5555 |
+|      3 | Emily | NULL           |
++--------+-------+----------------+
+```
+
+We can also use aggregate functions in combination with `GROUP BY` to do some interesting things:
+
+```sql
+SELECT name, description, 
+count(number) AS 'phone numbers' 
+FROM demo_users
+NATURAL LEFT OUTER JOIN demo_phones 
+GROUP BY name;
+```
+
+```sql
++-------+-------------+---------------+
+| name  | description | phone numbers |
++-------+-------------+---------------+
+| Alice | Home        |             1 |
+| Billy | Home        |             1 |
+| Cathy | Work        |             2 |
+| David | Cell        |             1 |
+| Emily | NULL        |             0 |
++-------+-------------+---------------+
+```
+
+This is especially useful for calculating averages, maximums, etc.
+
+## Enforcing Relationships
+
+Pending
