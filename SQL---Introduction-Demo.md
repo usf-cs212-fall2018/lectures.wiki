@@ -125,7 +125,8 @@ Now, create the `demo_phones` table:
 
 ```sql
 CREATE TABLE demo_phones (
-id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY, area CHAR(3) NOT NULL DEFAULT '555',
+id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY, 
+area CHAR(3) NOT NULL DEFAULT '555',
 number CHAR(8) NOT NULL,
 description VARCHAR(15),
 userid INTEGER NOT NULL);
@@ -408,4 +409,113 @@ SELECT * FROM demo_phones NATURAL JOIN demo_users;
 +--------+----+------+----------+-------------+-------+
 ```
 
-Pending
+There are also `OUTER JOIN`s. Inner joins only include rows where both tables match. An outer join will include all rows from the outer table, and show the matches from the other table. If there is not a match, you will see a `NULL` value:
+
+```sql
+SELECT * FROM demo_users
+LEFT OUTER JOIN demo_phones
+ON demo_users.userid = demo_phones.userid;
++--------+-------+------+------+----------+-------------+--------+
+| userid | name  | id   | area | number   | description | userid |
++--------+-------+------+------+----------+-------------+--------+
+|      1 | Cathy |    1 | 555  | 111-1111 | Work        |      1 |
+|      1 | Cathy |    2 | 555  | 222-2222 | Cell        |      1 |
+|      2 | Alice |    3 | 555  | 333-3333 | Home        |      2 |
+|      4 | Billy |    4 | 555  | 444-4444 | Home        |      4 |
+|      5 | David |    5 | 555  | 555-5555 | Cell        |      5 |
+|      3 | Emily | NULL | NULL | NULL     | NULL        |   NULL |
++--------+-------+------+------+----------+-------------+--------+
+```
+
+And, of course, we can make those joins `NATURAL` to save some typing:
+
+```sql
+SELECT * FROM demo_users
+NATURAL LEFT OUTER JOIN demo_phones;
++--------+-------+------+------+----------+-------------+
+| userid | name  | id   | area | number   | description |
++--------+-------+------+------+----------+-------------+
+|      1 | Cathy |    1 | 555  | 111-1111 | Work        |
+|      1 | Cathy |    2 | 555  | 222-2222 | Cell        |
+|      2 | Alice |    3 | 555  | 333-3333 | Home        |
+|      4 | Billy |    4 | 555  | 444-4444 | Home        |
+|      5 | David |    5 | 555  | 555-5555 | Cell        |
+|      3 | Emily | NULL | NULL | NULL     | NULL        |
++--------+-------+------+------+----------+-------------+
+```
+
+There is a `RIGHT OUTER JOIN` too, but we don’t have anything extra to display. Lets add an extra
+row so that we see how `RIGHT OUTER JOIN` works:
+
+```sql
+INSERT INTO demo_phones (number, userid)
+VALUES ('777-7777', 6);
+```
+
+Now for the `RIGHT OUTER JOIN`:
+
+```sql
+SELECT * FROM demo_users
+NATURAL RIGHT OUTER JOIN demo_phones;
++--------+----+------+----------+-------------+-------+
+| userid | id | area | number   | description | name  |
++--------+----+------+----------+-------------+-------+
+|      1 |  1 | 555  | 111-1111 | Work        | Cathy |
+|      1 |  2 | 555  | 222-2222 | Cell        | Cathy |
+|      2 |  3 | 555  | 333-3333 | Home        | Alice |
+|      4 |  4 | 555  | 444-4444 | Home        | Billy |
+|      5 |  5 | 555  | 555-5555 | Cell        | David |
+|      6 |  6 | 555  | 777-7777 | NULL        | NULL  |
++--------+----+------+----------+-------------+-------+
+```
+
+We can get a full outer join using the `UNION` operation:
+
+```sql
+SELECT * FROM demo_users
+LEFT OUTER JOIN demo_phones
+ON demo_users.userid = demo_phones.userid
+UNION
+SELECT * FROM demo_users
+RIGHT OUTER JOIN demo_phones
+ON demo_users.userid = demo_phones.userid;
+```
+
+```sql
++--------+-------+------+------+----------+-------------+--------+
+| userid | name  | id   | area | number   | description | userid |
++--------+-------+------+------+----------+-------------+--------+
+|      1 | Cathy |    1 | 555  | 111-1111 | Work        |      1 |
+|      1 | Cathy |    2 | 555  | 222-2222 | Cell        |      1 |
+|      2 | Alice |    3 | 555  | 333-3333 | Home        |      2 |
+|      4 | Billy |    4 | 555  | 444-4444 | Home        |      4 |
+|      5 | David |    5 | 555  | 555-5555 | Cell        |      5 |
+|      3 | Emily | NULL | NULL | NULL     | NULL        |   NULL |
+|   NULL | NULL  |    6 | 555  | 777-7777 | NULL        |      6 |
++--------+-------+------+------+----------+-------------+--------+
+```
+
+There are other operations, like CONCAT:
+
+```sql
+SELECT userid, name,
+CONCAT('(', area, ') ', number)
+FROM demo_users
+NATURAL LEFT OUTER JOIN demo_phones 
+ORDER BY name;
+```
+
+The results are as follows. Note the column names, which will be how we access results later when we connect this to Java.
+
+```sql
++--------+-------+---------------------------------+
+| userid | name  | CONCAT('(', area, ') ', number) |
++--------+-------+---------------------------------+
+|      2 | Alice | (555) 333-3333                  |
+|      4 | Billy | (555) 444-4444                  |
+|      1 | Cathy | (555) 111-1111                  |
+|      1 | Cathy | (555) 222-2222                  |
+|      5 | David | (555) 555-5555                  |
+|      3 | Emily | NULL                            |
++--------+-------+---------------------------------+
+```
