@@ -314,7 +314,6 @@ Rather than creating a bunch of rows and then filtering out invalid rows, we can
 SELECT * FROM demo_users
 INNER JOIN demo_phones
 ON demo_phones.userid = demo_users.id;
-
 +----+-------+----+------+----------+-------------+--------+
 | id | name  | id | area | number   | description | userid |
 +----+-------+----+------+----------+-------------+--------+
@@ -332,7 +331,6 @@ The order of columns for the `ON` clause does not change the rows, but does chan
 SELECT * FROM demo_phones
 INNER JOIN demo_users
 ON demo_users.id = demo_phones.userid;
-
 +----+------+----------+-------------+--------+----+-------+
 | id | area | number   | description | userid | id | name  |
 +----+------+----------+-------------+--------+----+-------+
@@ -350,7 +348,6 @@ We can specify which columns we want displayed:
 SELECT name, area, number, description FROM demo_users
 INNER JOIN demo_phones
 ON demo_users.id = demo_phones.userid;
-
 +-------+------+----------+-------------+
 | name  | area | number   | description |
 +-------+------+----------+-------------+
@@ -360,6 +357,55 @@ ON demo_users.id = demo_phones.userid;
 | Billy | 555  | 444-4444 | Home        |
 | David | 555  | 555-5555 | Cell        |
 +-------+------+----------+-------------+
+```
+
+We can skip the `ON` clause with a `NATURAL JOIN` instead of an `INNER JOIN`:
+
+```sql
+SELECT * FROM demo_phones
+NATURAL JOIN demo_users;
++----+------+----------+-------------+--------+-------+
+| id | area | number   | description | userid | name  |
++----+------+----------+-------------+--------+-------+
+|  1 | 555  | 111-1111 | Work        |      1 | Cathy |
+|  2 | 555  | 222-2222 | Cell        |      1 | Alice |
+|  3 | 555  | 333-3333 | Home        |      2 | Emily |
+|  4 | 555  | 444-4444 | Home        |      4 | Billy |
+|  5 | 555  | 555-5555 | Cell        |      5 | David |
++----+------+----------+-------------+--------+-------+
+```
+
+Oh no! Notice the number for `Alice` is now incorrect. The `NATURAL JOIN` joined on `id` in both tables instead of `userid`. To make this work, we have to fix our table as follows:
+
+```sql
+ALTER TABLE demo_users CHANGE id userid INTEGER;
+```
+
+Now we can see the new column name:
+
+```sql
+DESCRIBE demo_users;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| userid | int(11)     | NO   | PRI | 0       |       |
+| name   | varchar(15) | NO   |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+```
+
+And our natural join works as expected:
+
+```sql
+SELECT * FROM demo_phones NATURAL JOIN demo_users;
++--------+----+------+----------+-------------+-------+
+| userid | id | area | number   | description | name  |
++--------+----+------+----------+-------------+-------+
+|      1 |  1 | 555  | 111-1111 | Work        | Cathy |
+|      1 |  2 | 555  | 222-2222 | Cell        | Cathy |
+|      2 |  3 | 555  | 333-3333 | Home        | Alice |
+|      4 |  4 | 555  | 444-4444 | Home        | Billy |
+|      5 |  5 | 555  | 555-5555 | Cell        | David |
++--------+----+------+----------+-------------+-------+
 ```
 
 Pending
