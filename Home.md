@@ -16,4 +16,13 @@ source /home/public/cs212/sql/intro.sql
 
 Use this command to load the tables used by the quizzes:
 
-Pending
+```sql
+source /home/public/cs212/sql/web.sql
+source /home/public/cs212/sql/letters.sql
+```
+
+Use this command to load the tables used by the [[SQL Faculty Contact Demo]]:
+
+```sql
+source /home/public/cs212/sql/contact.sql
+```
