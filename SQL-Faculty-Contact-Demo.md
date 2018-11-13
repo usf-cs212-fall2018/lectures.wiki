@@ -49,6 +49,19 @@ We will create a `contact_names` table with 1 row per professor that stores:
 | middle | varchar(20) | YES  |     | NULL    |       |
 | last   | varchar(20) | NO   |     | NULL    |       |
 
+<details>
+<summary>See Answer.</summary>
+
+```sql
+CREATE TABLE contact_names (
+usfid   CHAR(10)    NOT NULL PRIMARY KEY,
+first   VARCHAR(20) NOT NULL,
+middle  VARCHAR(20),
+last    VARCHAR(20) NOT NULL
+);
+```
+</details><br/>
+
 Once you have the table created, you can insert values as follows:
 
 ```sql
@@ -86,6 +99,19 @@ We will create a `contact_twitter` table that tracks Twitter accounts for profes
 |-----------|----------|------|-----|---------|-------|
 | twitterid | char(15) | NO   | PRI | NULL    |       |
 | usfid     | char(10) | NO   | MUL | NULL    |       |
+
+<details>
+<summary>See Answer.</summary>
+
+```sql
+CREATE TABLE contact_twitter (
+twitterid   CHAR(15) NOT NULL PRIMARY KEY,
+usfid       CHAR(10) NOT NULL,
+FOREIGN KEY (usfid)
+REFERENCES  contact_names (usfid)
+);
+```
+</details><br/>
 
 Once you have the table created, you can insert values as follows:
 
