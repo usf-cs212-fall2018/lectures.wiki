@@ -73,3 +73,37 @@ VALUES
 ```
 
 ### Create the Twitter Table
+
+We will create a `contact_twitter` table that tracks Twitter accounts for professors that stores:
+
+  - The Twitter account (named `twitterid`) which must not be null, must be unique, and may be used as the primary key for this table.
+
+  - The ID for the professor this Twitter account belongs to, which must not be null. This should reference the `usfid` primary key in the `contact_names` table.
+
+**Exercise:** See if you can create a `contact_twitter` table that will match the following:
+
+| Field     | Type     | Null | Key | Default | Extra |
+|-----------|----------|------|-----|---------|-------|
+| twitterid | char(15) | NO   | PRI | NULL    |       |
+| usfid     | char(10) | NO   | MUL | NULL    |       |
+
+Once you have the table created, you can insert values as follows:
+
+```sql
+INSERT INTO contact_twitter
+(usfid, twitterid)
+VALUES
+('benson',    'gregorydbenson'),
+('mmalensek', 'MatthewMalensek'),
+('sjengle',   'sjengle'),
+('apjoshi',   'alark'),
+('tjparr',    'the_antlr_guy'),
+('snrollins', 'samirollins'),
+('byuksel',   'BesteFYuksel'),
+('dgbrizan',  'davidguybrizan'),
+('wolberd',   'wolberd');
+```
+
+### Create the Courses Table
+
+Pending
