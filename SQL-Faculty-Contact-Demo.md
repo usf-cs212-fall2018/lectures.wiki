@@ -1,0 +1,75 @@
+This is another SQL demo that illustrates the process of designing tables and creating complex `SELECT` statements from those tables to get different views of the data. The primary table we want to create is as follows:
+
+| name                 | email                | twitter          | courses                        |
+|----------------------|----------------------|------------------|--------------------------------|
+| Greg Benson          | benson@usfca.edu     | @gregorydbenson  | CS 315, CS 326                 |
+| David Guy Brizan     | dgbrizan@usfca.edu   | @davidguybrizan  | CS 245                         |
+| Sophie Engle         | sjengle@usfca.edu    | @sjengle         | CS 212, CS 360                 |
+| Jeffrey Johnson      | jajohnson9@usfca.edu |                  | CS 107, CS 110, CS 490         |
+| Kristin Jones        | kjones12@usfca.edu   |                  | CS 107, CS 345                 |
+| Alark Joshi          | apjoshi@usfca.edu    | @alark           | CS 110, CS 112, CS 360         |
+| EJ Jung              | ejung2@usfca.edu     |                  | CS 112, CS 245                 |
+| Olga Karpenko        | okarpenko@usfca.edu  |                  | CS 112, CS 212, CS 245, CS 490 |
+| Matthew Malensek     | mmalensek@usfca.edu  | @MatthewMalensek | CS 220, CS 326                 |
+| Peter Pacheco        | peter@usfca.edu      |                  | CS 220, CS 315, CS 411         |
+| Terence Parr         | tjparr@usfca.edu     | @the_antlr_guy   | CS 345                         |
+| Vahab Pournaghshband | vpournaghs@usfca.edu |                  | CS 221, CS 336                 |
+| Sami Rollins         | snrollins@usfca.edu  | @samirollins     | CS 112, CS 212                 |
+| David Wolber         | wolberd@usfca.edu    | @wolberd         | CS 107, CS 110, CS 112         |
+| Beste Yuksel         | byuksel@usfca.edu    | @BesteFYuksel    | CS 107, CS 110, CS 490         |
+
+
+## Create Tables
+
+First, we should figure out what tables we need. In the table above, note the following:
+
+  - Every professor has a first and last name, but not all professors have a middle name.
+  - Every professor has a unique email address based off their USF username. This means we can use this username as a primary key for each professor.
+  - Only some professors have Twitter accounts. Each Twitter account is unique.
+  - Each professor teaches a different number of undergraduate courses.
+
+We do not want to overcomplicate things by creating too many tables, but we also do not want a lot of wasted space in each table. 
+
+One way we can do this is by creating three tables: one for professors, one mapping professors to Twitter accounts, and one mapping professors to the recent undergraduate courses they have taught. We will need to setup some relationships for these tables, namely that the Twitter and courses tables refer to a professor that already exists in the professors table. 
+
+### Create Professor Table
+
+We will create a `contact_names` table with 1 row per professor that stores:
+
+  - The USF username (named `usfid`), which must be unique, may not be null, and can be used as the primary key for this table and the foreign key for other tables.
+
+  - The `first`, `middle`, and `last` names in separate columns. Only the `middle` name may be null. None of these columns need to be unique. (For example, more than one person has the first name `David` in the department.)
+
+**Exercise:** See if you can create a `contact_names` table that will match the following:
+
+| Field  | Type        | Null | Key | Default | Extra |
+|--------|-------------|------|-----|---------|-------|
+| usfid  | char(10)    | NO   | PRI | NULL    |       |
+| first  | varchar(20) | NO   |     | NULL    |       |
+| middle | varchar(20) | YES  |     | NULL    |       |
+| last   | varchar(20) | NO   |     | NULL    |       |
+
+Once you have the table created, you can insert values as follows:
+
+```sql
+INSERT INTO contact_names
+(usfid, first, middle, last)
+VALUES
+('apjoshi',         'Alark',   NULL,  'Joshi'   ),
+('benson',          'Greg',    NULL,  'Benson'  ),
+('byuksel',         'Beste',   NULL,  'Yuksel'  ),
+('dgbrizan',        'David',   'Guy', 'Brizan'  ),
+('ejung2',          'EJ',      NULL,  'Jung'    ),
+('jajohnson9',      'Jeffrey', NULL,  'Johnson' ),
+('kjones12',        'Kristin', NULL,  'Jones'   ),
+('mmalensek',       'Matthew', NULL,  'Malensek'),
+('okarpenko',       'Olga',    NULL,  'Karpenko'),
+('peter',           'Peter',   NULL,  'Pacheco' ),
+('sjengle',         'Sophie',  NULL,  'Engle'   ),
+('snrollins',       'Sami',    NULL,  'Rollins' ),
+('tjparr',          'Terence', NULL,  'Parr'   ),
+('vpournaghshband', 'Vahab',   NULL,  'Pournaghshband'),
+('wolberd',         'David',   NULL,  'Wolber'  );
+```
+
+### Create the Twitter Table
