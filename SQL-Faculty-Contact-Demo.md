@@ -132,4 +132,73 @@ VALUES
 
 ### Create the Courses Table
 
+We will create a `contact_courses` table that tracks the undergraduate courses that professors have taught recently. Since courses will not be unique in the same way as Twitter accounts or USF usernames, we need a separate primary key:
+
+  - The course ID (named `courseid`) which must not be null, must be unique, and is an auto-incremented primary key.
+
+  - The ID for the professor that taught this course, which must not be null. This should reference the `usfid` primary key in the `contact_names` table.
+
+  - The course number (named `course`) to identify the course taught by this professor (e.g. `CS 212`).
+
+**Exercise:** See if you can create a `contact_courses` table that will match the following:
+
+<details>
+<summary>See Answer.</summary>
+
+```sql
+CREATE TABLE contact_courses (
+courseid INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+usfid    CHAR(10) NOT NULL,
+course   CHAR(10) NOT NULL,
+FOREIGN KEY (usfid)
+REFERENCES  contact_names (usfid)
+);
+```
+</details><br/>
+
+Once you have the table created, you can insert values as follows:
+
+```sql
+INSERT INTO contact_courses
+(usfid, course)
+VALUES
+('apjoshi',   'CS 360'),
+('apjoshi',   'CS 112'),
+('apjoshi',   'CS 110'),
+('benson',    'CS 326'),
+('benson',    'CS 315'),
+('byuksel',   'CS 490'),
+('byuksel',   'CS 110'),
+('byuksel',   'CS 107'),
+('dgbrizan',  'CS 245'),
+('ejung2',    'CS 245'),
+('ejung2',    'CS 112'),
+('jajohnson9', 'CS 107'),
+('jajohnson9', 'CS 110'),
+('jajohnson9', 'CS 490'),
+('kjones12',  'CS 107'),
+('kjones12',  'CS 345'),
+('mmalensek', 'CS 220'),
+('mmalensek', 'CS 326'),
+('okarpenko', 'CS 112'),
+('okarpenko', 'CS 212'),
+('okarpenko', 'CS 245'),
+('okarpenko', 'CS 490'),
+('peter',     'CS 411'),
+('peter',     'CS 315'),
+('peter',     'CS 220'),
+('sjengle',   'CS 212'),
+('sjengle',   'CS 360'),
+('snrollins', 'CS 212'),
+('snrollins', 'CS 112'),
+('tjparr',    'CS 345'),
+('wolberd',   'CS 107'),
+('wolberd',   'CS 110'),
+('wolberd',   'CS 112'),
+('vpournaghshband', 'CS 336'),
+('vpournaghshband', 'CS 221');
+```
+
+## Select Statements
+
 Pending
