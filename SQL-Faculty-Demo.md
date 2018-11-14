@@ -21,6 +21,8 @@ This is another SQL demo that illustrates the process of designing tables and cr
 
 ## Create Tables
 
+[[SQL Faculty Demo: Create Tables]]
+
 First, we should figure out what tables we need. In the table above, note the following:
 
   - Every professor has a first and last name, but not all professors have a middle name.
