@@ -4,7 +4,7 @@ Most content can be found in the `README.md` file of each subdirectory of this r
 ## Pages
 
 - [[SQL Intro Demo]]
-- [[SQL Faculty Contact Demo]]
+- [[SQL Faculty Demo]]
 
 ## SQL Shortcuts
 
