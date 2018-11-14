@@ -80,7 +80,7 @@ ORDER BY course, last;
 Next, we can try and combine everything together. As before, I suggest you first work on a query that just gives counts:
 
 | name                 | email                | twitter | courses |
-|----------------------+----------------------+---------+---------|
+|----------------------|----------------------|---------|---------|
 | Greg Benson          | benson@usfca.edu     |       2 |       2 |
 | David Guy Brizan     | dgbrizan@usfca.edu   |       1 |       1 |
 | Sophie Engle         | sjengle@usfca.edu    |       2 |       2 |
