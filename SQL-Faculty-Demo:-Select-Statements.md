@@ -77,7 +77,44 @@ ORDER BY course, last;
 
 ### Faculty Table
 
-Now, we can try and combine everything together:
+Next, we can try and combine everything together. As before, I suggest you first work on a query that just gives counts:
+
+| name                 | email                | twitter | courses |
+|----------------------+----------------------+---------+---------|
+| Greg Benson          | benson@usfca.edu     |       2 |       2 |
+| David Guy Brizan     | dgbrizan@usfca.edu   |       1 |       1 |
+| Sophie Engle         | sjengle@usfca.edu    |       2 |       2 |
+| Jeffrey Johnson      | jajohnson9@usfca.edu |       0 |       3 |
+| Kristin Jones        | kjones12@usfca.edu   |       0 |       2 |
+| Alark Joshi          | apjoshi@usfca.edu    |       3 |       3 |
+| EJ Jung              | ejung2@usfca.edu     |       0 |       2 |
+| Olga Karpenko        | okarpenko@usfca.edu  |       0 |       4 |
+| Matthew Malensek     | mmalensek@usfca.edu  |       2 |       2 |
+| Peter Pacheco        | peter@usfca.edu      |       0 |       3 |
+| Terence Parr         | tjparr@usfca.edu     |       1 |       1 |
+| Vahab Pournaghshband | vpournaghs@usfca.edu |       0 |       2 |
+| Sami Rollins         | snrollins@usfca.edu  |       2 |       2 |
+| David Wolber         | wolberd@usfca.edu    |       3 |       3 |
+| Beste Yuksel         | byuksel@usfca.edu    |       3 |       3 |
+
+<details>
+<summary>See Answer.</summary>
+
+```sql
+SELECT
+CONCAT(first, ' ', IFNULL(CONCAT(middle, ' '), ''), last) AS 'name',
+CONCAT(usfid, '@usfca.edu') AS 'email',
+COUNT(twitterid) AS 'twitter',
+COUNT(course) AS 'courses'
+FROM faculty_names
+NATURAL LEFT OUTER JOIN faculty_twitter
+NATURAL LEFT OUTER JOIN faculty_courses
+GROUP BY faculty_names.usfid
+ORDER BY faculty_names.last;
+```
+</details><br/>
+
+Now, we can work on creating the final version of our output:
 
 | name                 | email                | twitter          | courses                        |
 |----------------------|----------------------|------------------|--------------------------------|
