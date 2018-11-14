@@ -37,7 +37,40 @@ ORDER BY faculty_names.last;
 
 ### Courses Table
 
-Next, lets see if we can create a list of courses and who teaches them:
+Next, lets see if we can create a list of courses and who teaches them. It is easier to start by just counting the number of people that teach each course:
+
+| course | professors |
+|--------|------------|
+| CS 107 |          4 |
+| CS 110 |          4 |
+| CS 112 |          5 |
+| CS 212 |          3 |
+| CS 220 |          2 |
+| CS 221 |          1 |
+| CS 245 |          3 |
+| CS 315 |          2 |
+| CS 326 |          2 |
+| CS 336 |          1 |
+| CS 345 |          2 |
+| CS 360 |          2 |
+| CS 411 |          1 |
+| CS 490 |          3 |
+
+<details>
+<summary>See Answer.</summary>
+
+```sql
+SELECT
+course,
+COUNT(usfid) AS 'professors'
+FROM faculty_courses
+NATURAL LEFT OUTER JOIN faculty_names
+GROUP BY course
+ORDER BY course, last;
+```
+</details><br/>
+
+Now, we can move to the full table:
 
 | course | professors                                                      |
 |--------|-----------------------------------------------------------------|
