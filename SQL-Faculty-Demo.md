@@ -25,4 +25,4 @@ This is another SQL demo that illustrates the process of designing tables and cr
 
 ## Select Statements
 
-Pending
+[[SQL Faculty Demo: Select Statements]]
