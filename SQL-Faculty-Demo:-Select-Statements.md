@@ -75,9 +75,44 @@ ORDER BY course, last;
 ```
 </details><br/>
 
-### Pending
+### Faculty Table
 
-Pending
+Now, we can try and combine everything together:
+
+| name                 | email                | twitter          | courses                        |
+|----------------------|----------------------|------------------|--------------------------------|
+| Greg Benson          | benson@usfca.edu     | @gregorydbenson  | CS 315, CS 326                 |
+| David Guy Brizan     | dgbrizan@usfca.edu   | @davidguybrizan  | CS 245                         |
+| Sophie Engle         | sjengle@usfca.edu    | @sjengle         | CS 212, CS 360                 |
+| Jeffrey Johnson      | jajohnson9@usfca.edu |                  | CS 107, CS 110, CS 490         |
+| Kristin Jones        | kjones12@usfca.edu   |                  | CS 107, CS 345                 |
+| Alark Joshi          | apjoshi@usfca.edu    | @alark           | CS 110, CS 112, CS 360         |
+| EJ Jung              | ejung2@usfca.edu     |                  | CS 112, CS 245                 |
+| Olga Karpenko        | okarpenko@usfca.edu  |                  | CS 112, CS 212, CS 245, CS 490 |
+| Matthew Malensek     | mmalensek@usfca.edu  | @MatthewMalensek | CS 220, CS 326                 |
+| Peter Pacheco        | peter@usfca.edu      |                  | CS 220, CS 315, CS 411         |
+| Terence Parr         | tjparr@usfca.edu     | @the_antlr_guy   | CS 345                         |
+| Vahab Pournaghshband | vpournaghs@usfca.edu |                  | CS 221, CS 336                 |
+| Sami Rollins         | snrollins@usfca.edu  | @samirollins     | CS 112, CS 212                 |
+| David Wolber         | wolberd@usfca.edu    | @wolberd         | CS 107, CS 110, CS 112         |
+| Beste Yuksel         | byuksel@usfca.edu    | @BesteFYuksel    | CS 107, CS 110, CS 490         |
+
+<details>
+<summary>See Answer.</summary>
+
+```sql
+SELECT
+CONCAT(first, ' ', IFNULL(CONCAT(middle, ' '), ''), last) AS 'name',
+CONCAT(usfid, '@usfca.edu') AS 'email',
+IFNULL(CONCAT('@', twitterid), '') AS 'twitter',
+GROUP_CONCAT(course ORDER BY course SEPARATOR ', ') AS 'courses'
+FROM faculty_names
+NATURAL LEFT OUTER JOIN faculty_twitter
+NATURAL LEFT OUTER JOIN faculty_courses
+GROUP BY faculty_names.usfid
+ORDER BY faculty_names.last;
+```
+</details><br/>
 
 <br/>
 <sup><em> ⬅️ Back to the [[SQL Faculty Demo]] example.</em></sup>
