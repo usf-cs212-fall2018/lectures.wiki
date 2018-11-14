@@ -21,8 +21,8 @@ source /home/public/cs212/sql/web.sql
 source /home/public/cs212/sql/letters.sql
 ```
 
-Use this command to load the tables used by the [[SQL Faculty Contact Demo]]:
+Use this command to load the tables used by the [[SQL Faculty Demo]]:
 
 ```sql
-source /home/public/cs212/sql/contact.sql
+source /home/public/cs212/sql/faculty.sql
 ```
